@@ -1,0 +1,5 @@
+.panel { max-width: 680px; background: white; border: 1px solid var(--border); border-radius: 16px; padding: clamp(24px, 5vw, 48px); }
+.eyebrow { font-size: .8rem; letter-spacing: .12em; font-weight: 700; color: var(--secondary); }
+.panel h1 { font-size: clamp(1.8rem, 5vw, 2.7rem); margin: 12px 0; }
+.status { display: grid; gap: 6px; padding: 16px; margin: 28px 0 18px; border: 1px solid var(--border); background: #f1f5f9; border-radius: 8px; }
+.note { font-size: .9rem; color: #475569; margin-bottom: 0; }
