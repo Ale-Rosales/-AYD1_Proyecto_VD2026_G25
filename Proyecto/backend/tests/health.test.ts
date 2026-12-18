@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildApp } from '../src/app.js';
 
+process.env.JWT_SECRET = 'test-only-secret-not-for-production-123456789';
 const databaseUrl = 'postgresql://test:test@localhost:5432/test';
 
 describe('Health endpoint', () => {
