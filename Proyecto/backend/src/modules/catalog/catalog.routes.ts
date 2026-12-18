@@ -147,3 +147,45 @@ export async function catalogControlRoutes(app: FastifyInstance) {
     },
   );
 }
+
+export async function catalogFileRoutes(app: FastifyInstance) {
+  app.delete(
+    '/api/v1/provider/catalog/:id',
+    protect,
+    async (req) => {
+      const id = uuid((req.params as { id: string }).id);
+      const r = await app.db.query(
+        "UPDATE catalog_items SET status='DELETED',updated_at=now() WHERE id=$1 AND provider_id=$2 AND status<>'DELETED'",
+        [id, req.authUser.id],
+      );
+      if (!r.rowCount) {
+        fail(404, 'Elemento no encontrado');
+      }
+
+      return { ok: true };
+    },
+  );
+
+  app.get(
+    '/api/v1/provider/catalog/:id/photo',
+    protect,
+    async (req, reply) => {
+      const id = uuid((req.params as { id: string }).id);
+      const {
+        rows: [f],
+      } = await app.db.query(
+        "SELECT f.mime_type,f.content FROM catalog_items i JOIN files f ON f.id=i.photo_file_id WHERE i.id=$1 AND i.provider_id=$2 AND i.status<>'DELETED'",
+        [id, req.authUser.id],
+      );
+      if (!f) {
+        fail(404, 'Fotografía no encontrada');
+      }
+
+      return reply
+        .type(f.mime_type)
+        .header('X-Content-Type-Options', 'nosniff')
+        .header('Cache-Control', 'private, no-store')
+        .send(f.content);
+    },
+  );
+}
