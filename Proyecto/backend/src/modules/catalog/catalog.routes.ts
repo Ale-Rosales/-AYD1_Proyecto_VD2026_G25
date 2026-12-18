@@ -77,3 +77,73 @@ export async function catalogRoutes(app: FastifyInstance) {
     );
   });
 }
+
+export async function catalogControlRoutes(app: FastifyInstance) {
+  app.patch(
+    '/api/v1/provider/catalog/:id',
+    protect,
+    async (req) => {
+      const id = uuid((req.params as { id: string }).id);
+      const { fields, photo } = await multipart(req);
+      const d = validateCatalog(fields);
+
+      await transaction(app.db, async (c) => {
+        const {
+          rows: [item],
+        } = await c.query(
+          "SELECT photo_file_id FROM catalog_items WHERE id=$1 AND provider_id=$2 AND status<>'DELETED' FOR UPDATE",
+          [id, req.authUser.id],
+        );
+        if (!item) {
+          fail(404, 'Elemento no encontrado');
+        }
+
+        const f = photo
+          ? await insertPhoto(c, req.authUser.id, photo)
+          : item.photo_file_id;
+
+        await c.query(
+          'UPDATE catalog_items SET name=$3,description=$4,kind=$5,specialty_id=$6,zone_id=$7,duration_minutes=$8,price_cents=$9,stock=$10,photo_file_id=$11,updated_at=now() WHERE id=$1 AND provider_id=$2',
+          [
+            id,
+            req.authUser.id,
+            d.name,
+            d.description,
+            d.kind,
+            d.specialtyId,
+            d.zoneId,
+            d.durationMinutes,
+            d.priceCents,
+            d.stock,
+            f,
+          ],
+        );
+      });
+
+      return { ok: true };
+    },
+  );
+
+  app.patch(
+    '/api/v1/provider/catalog/:id/status',
+    protect,
+    async (req) => {
+      const id = uuid((req.params as { id: string }).id);
+      const status = object(req.body).status;
+
+      if (status !== 'ACTIVE' && status !== 'SUSPENDED') {
+        fail(400, 'Estado inválido');
+      }
+
+      const r = await app.db.query(
+        "UPDATE catalog_items SET status=$3,updated_at=now() WHERE id=$1 AND provider_id=$2 AND status<>'DELETED'",
+        [id, req.authUser.id, status],
+      );
+      if (!r.rowCount) {
+        fail(404, 'Elemento no encontrado');
+      }
+
+      return { ok: true };
+    },
+  );
+}
