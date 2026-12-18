@@ -1,3 +1,5 @@
+import { ReviewsPage } from '../features/agenda/ReviewsPage';
+import { AgendaPage } from '../features/agenda/AgendaPage';
 import { CatalogPage } from '../features/catalog/CatalogPage';
 import { AdminPage } from '../features/admin/AdminPage';
 import { Link, Route, Routes } from 'react-router-dom';
@@ -23,6 +25,8 @@ export function App() {
           <Route path="/client" element={<RoleHome role="CLIENT" />} />
           <Route path="/provider" element={<RoleHome role="PROVIDER" />} />
           <Route path="/provider/catalog" element={<CatalogPage />} />
+          <Route path="/provider/agenda" element={<AgendaPage />} />
+          <Route path="/provider/reviews" element={<ReviewsPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<section><h1>Página no encontrada</h1><Link to="/">Volver al inicio</Link></section>} />
         </Routes>
