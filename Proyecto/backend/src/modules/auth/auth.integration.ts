@@ -4,6 +4,7 @@ import jwt from '@fastify/jwt';
 import rateLimit from '@fastify/rate-limit';
 import multipart from '@fastify/multipart';
 import { authRoutes } from './auth.routes.js';
+import { approvalRoutes,userRoutes,administratorRoutes } from '../admin/admin.routes.js';
 import { fail } from './auth.validation.js';
 export async function applicationModules(app:FastifyInstance) {
  const secret=process.env.JWT_SECRET;
@@ -16,4 +17,7 @@ export async function applicationModules(app:FastifyInstance) {
   if(['POST','PATCH','PUT','DELETE'].includes(req.method)&&req.headers.origin!==(process.env.APP_ORIGIN??'http://localhost:8080')) fail(403,'Origen no autorizado');
  });
  await app.register(authRoutes);
+ await app.register(approvalRoutes);
+ await app.register(userRoutes);
+ await app.register(administratorRoutes);
 }
