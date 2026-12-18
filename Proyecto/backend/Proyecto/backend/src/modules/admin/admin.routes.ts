@@ -41,3 +41,8 @@ app.patch('/api/v1/admin/users/:id',auth,async(req)=>{
   });return {ok:true};
  });
 }
+
+import { createAdministrator } from './admin.create.js';
+export async function administratorRoutes(app:FastifyInstance){
+ app.post('/api/v1/admin/administrators',auth,async(req,reply)=>reply.code(201).send(await createAdministrator(app.db,object(req.body))));
+}
