@@ -462,6 +462,8 @@ export function RoleHome({ role }: { role: Role }) {
         {role === 'PROVIDER' && (
           <p>
             <Link to="/provider/catalog">Gestionar catálogo</Link>
+            {' · '}
+            <Link to="/provider/agenda">Agenda y órdenes</Link>
           </p>
         )}
       </Panel>
