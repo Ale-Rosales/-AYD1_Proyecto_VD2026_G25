@@ -21,3 +21,23 @@ for(const decision of ['approve','reject'] as const){app.post(`/api/v1/admin/pro
   });return {ok:true};
  });}
 }
+export async function userRoutes(app:FastifyInstance){
+ app.get('/api/v1/admin/users',auth,async(req)=>{
+  const q=object(req.query??{}),role=typeof q.role==='string'?q.role:'',search=typeof q.search==='string'?q.search.trim().slice(0,120):'';
+  const page=Number(q.page??1),limit=Number(q.limit??20);
+  if(!Number.isSafeInteger(page)||page<1||page>100000||!Number.isInteger(limit)||limit<1||limit>100||!['','ADMIN','CLIENT','PROVIDER'].includes(role))fail(400,'Filtros inválidos');
+  const base=`FROM users u LEFT JOIN client_profiles c ON c.user_id=u.id LEFT JOIN provider_profiles p ON p.user_id=u.id LEFT JOIN admin_profiles a ON a.user_id=u.id WHERE ($1='' OR u.role=$1) AND ($2='' OR concat_ws(' ',u.email,c.first_name,c.last_name,p.display_name,a.full_name) ILIKE '%'||$2||'%')`;
+  const {rows}=await app.db.query(`SELECT u.id,u.email,u.role,u.account_status,u.email_verified_at,p.approval_status,c.first_name,c.last_name,c.default_address,coalesce(c.phone,p.phone) AS phone,p.display_name,a.full_name ${base} ORDER BY u.created_at DESC,u.id LIMIT $3 OFFSET $4`,[role,search,limit,(page-1)*limit]);
+  const {rows:[count]}=await app.db.query(`SELECT count(*) AS total ${base}`,[role,search]);return {items:rows,page,limit,total:Number(count.total)};
+ });
+app.patch('/api/v1/admin/users/:id',auth,async(req)=>{
+  const id=uuid((req.params as {id:string}).id),data=object(req.body);
+  await transaction(app.db,async c=>{
+   const {rows:[u]}=await c.query('SELECT role FROM users WHERE id=$1 FOR UPDATE',[id]);if(!u)fail(404,'Usuario no encontrado');
+   if(u.role==='CLIENT')await c.query('UPDATE client_profiles SET first_name=$2,last_name=$3,phone=$4,default_address=$5 WHERE user_id=$1',[id,field(data,'firstName',100),field(data,'lastName',100),field(data,'phone',30),field(data,'address',500,true)||null]);
+   else if(u.role==='PROVIDER')await c.query('UPDATE provider_profiles SET display_name=$2,phone=$3 WHERE user_id=$1',[id,field(data,'displayName'),field(data,'phone',30)]);
+   else await c.query('UPDATE admin_profiles SET full_name=$2 WHERE user_id=$1',[id,field(data,'fullName')]);
+   await c.query('UPDATE users SET updated_at=now() WHERE id=$1',[id]);
+  });return {ok:true};
+ });
+}
