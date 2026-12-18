@@ -1,3 +1,4 @@
+import { CatalogPage } from '../features/catalog/CatalogPage';
 import { AdminPage } from '../features/admin/AdminPage';
 import { Link, Route, Routes } from 'react-router-dom';
 import { HealthPage } from '../features/health/HealthPage';
@@ -21,6 +22,7 @@ export function App() {
           <Route path="/pending-approval" element={<Pending />} />
           <Route path="/client" element={<RoleHome role="CLIENT" />} />
           <Route path="/provider" element={<RoleHome role="PROVIDER" />} />
+          <Route path="/provider/catalog" element={<CatalogPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<section><h1>Página no encontrada</h1><Link to="/">Volver al inicio</Link></section>} />
         </Routes>
