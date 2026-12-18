@@ -1,0 +1,19 @@
+import type { FastifyInstance } from 'fastify';
+import cookie from '@fastify/cookie';
+import jwt from '@fastify/jwt';
+import rateLimit from '@fastify/rate-limit';
+import multipart from '@fastify/multipart';
+import { authRoutes } from './auth.routes.js';
+import { fail } from './auth.validation.js';
+export async function applicationModules(app:FastifyInstance) {
+ const secret=process.env.JWT_SECRET;
+ if(!secret||secret.length<32)throw new Error('JWT_SECRET debe tener al menos 32 caracteres');
+ await app.register(cookie);
+ await app.register(jwt,{secret,cookie:{cookieName:'fixhub_session',signed:false}});
+ await app.register(rateLimit,{global:false});
+ await app.register(multipart,{limits:{fileSize:5*1024*1024,files:12,fields:30,parts:42,fieldSize:4096}});
+ app.addHook('onRequest',async(req)=>{
+  if(['POST','PATCH','PUT','DELETE'].includes(req.method)&&req.headers.origin!==(process.env.APP_ORIGIN??'http://localhost:8080')) fail(403,'Origen no autorizado');
+ });
+ await app.register(authRoutes);
+}
