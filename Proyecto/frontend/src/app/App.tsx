@@ -1,5 +1,6 @@
 import { Link, Route, Routes } from 'react-router-dom';
 import { HealthPage } from '../features/health/HealthPage';
+import { Login, Register, Verify, Pending, RoleHome } from '../features/auth/AuthPages';
 
 export function App() {
   return (
@@ -10,7 +11,16 @@ export function App() {
       </header>
       <main className="container">
         <Routes>
-          <Route path="/" element={<HealthPage />} />
+          <Route path="/" element={<><HealthPage /><p><Link to="/login">Iniciar sesión en FIXHUB</Link></p></>} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register/client" element={<Register />} />
+          <Route path="/register/provider" element={<Register provider />} />
+          <Route path="/verify-email" element={<Verify />} />
+          <Route path="/verify-2fa" element={<Verify admin />} />
+          <Route path="/pending-approval" element={<Pending />} />
+          <Route path="/client" element={<RoleHome role="CLIENT" />} />
+          <Route path="/provider" element={<RoleHome role="PROVIDER" />} />
+          <Route path="/admin" element={<RoleHome role="ADMIN" />} />
           <Route path="*" element={<section><h1>Página no encontrada</h1><Link to="/">Volver al inicio</Link></section>} />
         </Routes>
       </main>
