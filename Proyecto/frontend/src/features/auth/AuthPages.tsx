@@ -463,7 +463,7 @@ export function RoleHome({ role }: { role: Role }) {
           <p>
             <Link to="/provider/catalog">Gestionar catálogo</Link>
             {' · '}
-            <Link to="/provider/agenda">Agenda y órdenes</Link>
+            <Link to="/provider/agenda">Agenda y órdenes</Link> · <Link to="/provider/reviews">Reseñas</Link>
           </p>
         )}
       </Panel>

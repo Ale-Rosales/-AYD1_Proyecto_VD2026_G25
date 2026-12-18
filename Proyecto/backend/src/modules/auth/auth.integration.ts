@@ -1,3 +1,4 @@
+import { reviewsRoutes } from '../agenda/reviews.routes.js';
 import { agendaRoutes } from '../agenda/agenda.routes.js';
 import {
   catalogRoutes,
@@ -62,4 +63,5 @@ export async function applicationModules(app: FastifyInstance) {
   await app.register(catalogFileRoutes);
   await app.register(catalogImportRoutes);
  await app.register(agendaRoutes);
+ await app.register(reviewsRoutes);
 }
