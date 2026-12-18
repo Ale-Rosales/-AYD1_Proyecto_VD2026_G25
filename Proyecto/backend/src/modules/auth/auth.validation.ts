@@ -1,7 +1,7 @@
 import bcrypt from 'bcryptjs';
 import { createHmac, randomInt, timingSafeEqual } from 'node:crypto';
 export function fail(statusCode: number, message: string): never {
-  throw Object.assign(new Error(message), { statusCode });
+  throw Object.assign(new Error(message), { statusCode, code: 'FIXHUB_INPUT' });
 }
 export function object(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) fail(400,'Datos inválidos');
