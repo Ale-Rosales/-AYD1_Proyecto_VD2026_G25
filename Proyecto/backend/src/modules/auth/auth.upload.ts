@@ -1,5 +1,3 @@
-mkdir -p Proyecto/backend/src/modules/auth
-cat > Proyecto/backend/src/modules/auth/auth.upload.ts <<'FIXHUB_FILE'
 import type { FastifyRequest } from 'fastify';
 import { fail } from './auth.validation.js';
 export type ImageFile={name:string;mime:string;content:Buffer};
