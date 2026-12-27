@@ -1,0 +1,13 @@
+.s2-nav {display:flex; flex-wrap:wrap; gap:.75rem; padding:.75rem 0 1.2rem; border-bottom:1px solid #dbe3e7; margin-bottom:1.2rem}
+.s2-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:1rem}
+.s2-card {border:1px solid #dbe3e7; border-radius:.65rem; padding:1rem; background:#fff; min-width:0; overflow-wrap:anywhere}
+.s2-card img {width:100%; height:155px; object-fit:contain; background:#f4f6f7; border-radius:.35rem}
+.s2-fields {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); align-items:end; gap:.75rem; margin:1rem 0}
+.s2-fields label,.s2-card label {display:grid; gap:.3rem}
+.s2-scroll {overflow-x:auto; margin:1rem 0}
+.s2-scroll table {width:100%; border-collapse:collapse; text-align:left}
+.s2-scroll th,.s2-scroll td {padding:.6rem; border-bottom:1px solid #dbe3e7; vertical-align:top}
+.s2-actions {display:flex; gap:.6rem; flex-wrap:wrap; align-items:center}
+.s2-nav a:focus-visible, .s2-card button:focus-visible {outline:3px solid #a56d15; outline-offset:3px}
+.s2-bar {height:1rem; background:#17586a; border-radius:3px}
+.s2-card input,.s2-card textarea,.s2-card select,.s2-fields input,.s2-fields select {max-width:100%; min-width:0}
