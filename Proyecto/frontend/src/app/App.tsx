@@ -5,6 +5,8 @@ import { AdminPage } from '../features/admin/AdminPage';
 import { Link, Route, Routes } from 'react-router-dom';
 import { HealthPage } from '../features/health/HealthPage';
 import { Login, Register, Verify, Pending, RoleHome } from '../features/auth/AuthPages';
+import { CouponsPage } from '../features/provider/CouponsPage';
+import { ProviderReportsPage } from '../features/provider/ProviderReportsPage';
 
 export function App() {
   return (
@@ -27,6 +29,8 @@ export function App() {
           <Route path="/provider/catalog" element={<CatalogPage />} />
           <Route path="/provider/agenda" element={<AgendaPage />} />
           <Route path="/provider/reviews" element={<ReviewsPage />} />
+          <Route path="/provider/coupons" element={<CouponsPage />} />
+          <Route path="/provider/reports" element={<ProviderReportsPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<section><h1>Página no encontrada</h1><Link to="/">Volver al inicio</Link></section>} />
         </Routes>

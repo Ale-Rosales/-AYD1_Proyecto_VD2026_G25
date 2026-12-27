@@ -459,11 +459,18 @@ export function RoleHome({ role }: { role: Role }) {
         }
       >
         <p>Sesión verificada.</p>
+
         {role === 'PROVIDER' && (
           <p>
             <Link to="/provider/catalog">Gestionar catálogo</Link>
             {' · '}
-            <Link to="/provider/agenda">Agenda y órdenes</Link> · <Link to="/provider/reviews">Reseñas</Link>
+            <Link to="/provider/agenda">Agenda y órdenes</Link>
+            {' · '}
+            <Link to="/provider/reviews">Reseñas</Link>
+            {' · '}
+            <Link to="/provider/coupons">Cupones</Link>
+            {' · '}
+            <Link to="/provider/reports">Consultas y reportes</Link>
           </p>
         )}
       </Panel>
