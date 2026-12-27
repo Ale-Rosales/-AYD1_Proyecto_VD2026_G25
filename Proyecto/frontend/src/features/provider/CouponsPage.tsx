@@ -57,7 +57,7 @@ function Coupons() {
       {loading?<p role="status">Cargando cupones...</p>:items.length===0?<p>No tienes cupones registrados.</p>:<div className={styles.table}><table><thead><tr><th>Código</th><th>Descuento</th><th>Vigencia</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
         {items.map(c=><tr key={c.id}><td>{c.code}</td><td>{c.discountPercent}%</td><td>{c.startsOn} al {c.endsOn}</td><td><span className={styles.badge}>{labels[c.state]??c.state}</span></td><td><button className={styles.secondary} disabled={busy} onClick={()=>void toggle(c)}>{c.enabled?'Desactivar':'Habilitar'}</button></td></tr>)}
       </tbody></table></div>}
-      <p>El canje por parte del cliente se integra en el Sprint 2.</p>
+      <p>Pendiente el canje por parte de cliente.</p>
     </section>
   </section>;
 }
