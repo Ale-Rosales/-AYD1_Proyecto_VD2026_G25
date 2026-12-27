@@ -1,0 +1,3 @@
+import { Route } from 'react-router-dom';
+import { Screen } from '../sprint2/ui';
+export const carlosPages=<><Route path="/client/profile" element={<Screen role="CLIENT" title="Mi perfil"><p>Módulo en desarrollo.</p></Screen>}/><Route path="/client/incidents" element={<Screen role="CLIENT" title="Incidentes"><p>Módulo en desarrollo.</p></Screen>}/><Route path="/admin/moderation" element={<Screen role="ADMIN" title="Moderación"><p>Módulo en desarrollo.</p></Screen>}/><Route path="/admin/catalog" element={<Screen role="ADMIN" title="Catálogo general"><p>Módulo en desarrollo.</p></Screen>}/><Route path="/admin/reports" element={<Screen role="ADMIN" title="Reportes"><p>Módulo en desarrollo.</p></Screen>}/></>;

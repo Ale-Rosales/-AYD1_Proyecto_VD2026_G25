@@ -1,3 +1,4 @@
+import { sprint2Routes } from '../sprint2/sprint2.routes.js';
 import { reviewsRoutes } from '../agenda/reviews.routes.js';
 import { agendaRoutes } from '../agenda/agenda.routes.js';
 import { couponRoutes } from '../coupons/coupon.routes.js';
@@ -72,4 +73,5 @@ export async function applicationModules(app: FastifyInstance) {
   await app.register(reviewsRoutes);
   await app.register(couponRoutes);
   await app.register(providerReportRoutes);
+  await app.register(sprint2Routes);
 }

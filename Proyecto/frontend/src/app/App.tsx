@@ -1,3 +1,4 @@
+import { ClientHome, sprint2Pages } from '../features/sprint2/Navigation';
 import { ReviewsPage } from '../features/agenda/ReviewsPage';
 import { AgendaPage } from '../features/agenda/AgendaPage';
 import { CatalogPage } from '../features/catalog/CatalogPage';
@@ -24,7 +25,7 @@ export function App() {
           <Route path="/verify-email" element={<Verify />} />
           <Route path="/verify-2fa" element={<Verify admin />} />
           <Route path="/pending-approval" element={<Pending />} />
-          <Route path="/client" element={<RoleHome role="CLIENT" />} />
+          <Route path="/client" element={<ClientHome />} />
           <Route path="/provider" element={<RoleHome role="PROVIDER" />} />
           <Route path="/provider/catalog" element={<CatalogPage />} />
           <Route path="/provider/agenda" element={<AgendaPage />} />
@@ -33,6 +34,7 @@ export function App() {
           <Route path="/provider/reports" element={<ProviderReportsPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<section><h1>Página no encontrada</h1><Link to="/">Volver al inicio</Link></section>} />
+          {sprint2Pages}
         </Routes>
       </main>
     </>
