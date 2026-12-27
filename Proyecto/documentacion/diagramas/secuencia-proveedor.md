@@ -10,7 +10,7 @@ sequenceDiagram
  UI->>API: Multipart con cookie
  API->>DB: Verificar sesión y aprobación
  API->>API: Validar encabezado, filas y fotos
- API->>DB: BEGIN; comprobar referencias e insertar lote
+ API->>DB: Iniciar transacción, comprobar referencias e insertar lote
  alt Todas válidas
  DB-->>API: COMMIT
  API-->>UI: Cantidad importada
@@ -28,7 +28,7 @@ sequenceDiagram
  participant Mail
  Proveedor->>API: Cancelar orden propia + motivo
  API->>DB: Validar sesión, bloquear y comprobar estado
- API->>DB: Cancelar orden/cita; revertir comisión de fixture
+ API->>DB: Cancelar orden/cita, revertir comisión de fixture
  API->>Mail: Notificar cliente
  API->>DB: COMMIT
  API-->>Proveedor: Confirmación

@@ -1,5 +1,7 @@
 import { reviewsRoutes } from '../agenda/reviews.routes.js';
 import { agendaRoutes } from '../agenda/agenda.routes.js';
+import { couponRoutes } from '../coupons/coupon.routes.js';
+import { providerReportRoutes } from '../provider-reports/report.routes.js';
 import {
   catalogRoutes,
   catalogControlRoutes,
@@ -21,11 +23,13 @@ import { fail } from './auth.validation.js';
 
 export async function applicationModules(app: FastifyInstance) {
   const secret = process.env.JWT_SECRET;
+
   if (!secret || secret.length < 32) {
     throw new Error('JWT_SECRET debe tener al menos 32 caracteres');
   }
 
   await app.register(cookie);
+
   await app.register(jwt, {
     secret,
     cookie: {
@@ -33,7 +37,9 @@ export async function applicationModules(app: FastifyInstance) {
       signed: false,
     },
   });
+
   await app.register(rateLimit, { global: false });
+
   await app.register(multipart, {
     limits: {
       fileSize: 5 * 1024 * 1024,
@@ -62,6 +68,8 @@ export async function applicationModules(app: FastifyInstance) {
   await app.register(catalogControlRoutes);
   await app.register(catalogFileRoutes);
   await app.register(catalogImportRoutes);
- await app.register(agendaRoutes);
- await app.register(reviewsRoutes);
+  await app.register(agendaRoutes);
+  await app.register(reviewsRoutes);
+  await app.register(couponRoutes);
+  await app.register(providerReportRoutes);
 }
