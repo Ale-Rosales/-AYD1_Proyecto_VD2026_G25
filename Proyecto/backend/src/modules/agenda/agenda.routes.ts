@@ -3,7 +3,8 @@ import {requireRole} from '../auth/auth.guard.js';
 import {fail,field,object,uuid} from '../auth/auth.validation.js';
 import {transaction} from '../auth/auth.db.js';
 import {sendMail} from '../auth/auth.mail.js';
-import {canAdvance,canCancel,validMonth} from './agenda.rules.js';
+import {cancelOrder} from '../client-orders/cancel.js';
+import {canAdvance,validMonth} from './agenda.rules.js';
 const guard={preHandler:requireRole('PROVIDER')};
 export async function agendaRoutes(app:FastifyInstance){
  app.get('/api/v1/provider/appointments',guard,async req=>{
@@ -22,6 +23,10 @@ export async function agendaRoutes(app:FastifyInstance){
  });
  app.post('/api/v1/provider/orders/:id/cancel',guard,async req=>{
   const id=uuid((req.params as {id:string}).id),reason=field(object(req.body),'reason',500);
-  await transaction(app.db,async c=>{const {rows:[order]}=await c.query('SELECT o.status,u.email FROM orders o JOIN users u ON u.id=o.client_id WHERE o.id=$1 AND o.provider_id=$2 FOR UPDATE OF o',[id,req.authUser.id]);if(!order)fail(404,'Orden no encontrada');if(!canCancel(order.status))fail(409,'La orden ya no se puede cancelar');await c.query("UPDATE orders SET status='CANCELLED',cancellation_reason=$2,updated_at=now() WHERE id=$1",[id,reason]);await c.query("UPDATE appointments SET status='CANCELLED' WHERE order_id=$1",[id]);await c.query('UPDATE commissions SET reversed_at=now() WHERE order_id=$1 AND reversed_at IS NULL',[id]);await sendMail(order.email,'FIXHUB: cancelación de emergencia',`Tu orden ${id} se canceló por emergencia. Motivo: ${reason}`);});return {ok:true};
+  const result=await transaction(app.db,c=>cancelOrder(c,id,req.authUser.id,'PROVIDER',reason));
+  let notificationSent=true;
+  try{await sendMail(result.email,'FIXHUB: cancelación de emergencia',`Tu orden ${id} se canceló. Motivo: ${reason}`);}
+  catch{notificationSent=false;req.log.error('No se pudo enviar aviso de cancelación');}
+  return {ok:true,notificationSent};
  });
 }
