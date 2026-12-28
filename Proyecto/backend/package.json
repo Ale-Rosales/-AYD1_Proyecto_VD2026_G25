@@ -1,6 +1,6 @@
 {
   "name": "fixhub-backend",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "description": "",
   "main": "index.js",
   "directories": {
@@ -23,15 +23,23 @@
   },
   "devDependencies": {
     "@types/node": "24.19.5",
+    "@types/nodemailer": "7.0.12",
     "@types/pg": "8.23.1",
     "tsx": "4.23.16",
     "typescript": "5.9.3",
-    "vitest": "3.2.7"
+    "vitest": "5.1.2"
   },
   "dependencies": {
+    "@fastify/cookie": "11.1.6",
+    "@fastify/jwt": "10.2.10",
+    "@fastify/multipart": "9.4.0",
+    "@fastify/rate-limit": "10.3.0",
+    "bcryptjs": "3.0.3",
+    "csv-parse": "7.0.3",
     "dotenv": "17.4.2",
     "fastify": "5.12.10",
-    "node-pg-migrate": "8.0.4",
+    "node-pg-migrate": "9.0.1",
+    "nodemailer": "11.4.1",
     "pg": "8.23.1"
   }
 }

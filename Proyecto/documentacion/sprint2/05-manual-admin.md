@@ -1,0 +1,8 @@
+# Manual de usuario — administrador
+1. El administrador inicial se crea por procedimiento técnico. Inicie sesión con correo y contraseña real de la cuenta de prueba; obtenga token de 6 caracteres de correo; caduca en 2 minutos.
+2. Administración: revise solicitudes de proveedor, foto y datos. Apruebe solo correos verificados; indique motivo para rechazar. El proveedor recibe aviso. Filtre usuarios por rol y correo/nombre, edite datos básicos y registre otros administradores.
+3. Moderación y sanciones: filtre incidentes por Enviado, En revisión, Aceptado, Rechazado. Abra evidencia; pulse Iniciar revisión, luego acepte o rechace. Si acepta, puede aplicar suspensión temporal (1–365 días y motivo) o veto permanente al proveedor relacionado.
+4. En Veto y suspensión de usuarios, busque el correo y seleccione el tipo de sanción con motivo. No sancione su propia cuenta. Las sesiones y tokens se revocan. Si un afectado intenta ingresar con credenciales correctas, ve el motivo y la fecha de fin si corresponde. Una suspensión vencida se normaliza al iniciar sesión.
+5. Catálogo general: filtre por zona, especialidad y proveedor, visualice tipo, precio, stock, estado y foto. No modifica elementos de proveedores.
+6. Reportes estadísticos: elija cada uno en el selector y pulse Descargar PDF. Los ingresos se calculan sobre órdenes no canceladas y comisiones no revertidas; la demanda usa unidades de órdenes no canceladas. El historial muestra todos los estados y el resumen contabiliza los cuatro estados de incidentes. Compruebe que los PDF coinciden con los indicadores de pantalla.
+7. Cierre sesión. No comparta token, contraseña, cookies, credenciales de Render ni fotografías personales en evidencias.

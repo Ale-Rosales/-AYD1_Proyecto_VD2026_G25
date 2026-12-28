@@ -1,0 +1,84 @@
+name: FIXHUB Build Test Deploy
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: fixhub-production
+  cancel-in-progress: false
+jobs:
+  build:
+name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            Proyecto/backend/package-lock.json
+            Proyecto/frontend/package-lock.json
+      - run: npm ci && npm run build
+        working-directory: Proyecto/backend
+
+- run: npm ci && npm run build
+        working-directory: Proyecto/frontend
+  test:
+    name: Test
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+Proyecto/backend/package-lock.json
+            Proyecto/e2e/package-lock.json
+      - run: npm ci && npm test
+        working-directory: Proyecto/backend
+        env:
+          JWT_SECRET: ci-unit-test-only-32-characters-or-more
+      - name: Start isolated Docker environment
+        run: |
+          printf '%s\n' 'DB_PASSWORD=fixhubcionly' 'JWT_SECRET=ci-only-secret-12345678901234567890' 'MAIL_FROM=notificaciones@fixhub.test' > .env
+          docker compose -p fixhub-e2e up -d --build --wait
+          docker compose -p fixhub-e2e exec -T -e E2E_FIXTURE=YES backend node --input-type=module < 
+Proyecto/e2e/seed.mjs
+      - name: E2E
+        working-directory: Proyecto/e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm test
+      - name: Save E2E result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: Proyecto/e2e/playwright-report
+          if-no-files-found: ignore
+          retention-days: 7
+- name: Stop test services
+        if: always()
+        run: docker compose -p fixhub-e2e down -v
+  deploy:
+    name: Deploy
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+node-version: '24'
+      - run: node .github/scripts/render-deploy.mjs
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_BACKEND_SERVICE_ID: ${{ vars.RENDER_BACKEND_SERVICE_ID }}
+          RENDER_FRONTEND_SERVICE_ID: ${{ vars.RENDER_FRONTEND_SERVICE_ID }}
+          FIXHUB_PUBLIC_URL: ${{ vars.FIXHUB_PUBLIC_URL }}
