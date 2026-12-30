@@ -11,7 +11,8 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
-    "migrate": "node-pg-migrate up"
+    "migrate": "node-pg-migrate up",
+    "start:cloud": "npm run migrate && node dist/modules/admin/cloud-admin.js && exec node dist/server.js"
   },
   "keywords": [],
   "author": "",

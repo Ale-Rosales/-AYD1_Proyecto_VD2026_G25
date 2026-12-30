@@ -9,8 +9,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-name: Build
-    runs-on: ubuntu-latest
+    name: Build
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,13 +22,12 @@ name: Build
             Proyecto/frontend/package-lock.json
       - run: npm ci && npm run build
         working-directory: Proyecto/backend
-
-- run: npm ci && npm run build
+      - run: npm ci && npm run build
         working-directory: Proyecto/frontend
   test:
     name: Test
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -37,7 +36,7 @@ name: Build
           node-version: '24'
           cache: npm
           cache-dependency-path: |
-Proyecto/backend/package-lock.json
+            Proyecto/backend/package-lock.json
             Proyecto/e2e/package-lock.json
       - run: npm ci && npm test
         working-directory: Proyecto/backend
@@ -47,8 +46,7 @@ Proyecto/backend/package-lock.json
         run: |
           printf '%s\n' 'DB_PASSWORD=fixhubcionly' 'JWT_SECRET=ci-only-secret-12345678901234567890' 'MAIL_FROM=notificaciones@fixhub.test' > .env
           docker compose -p fixhub-e2e up -d --build --wait
-          docker compose -p fixhub-e2e exec -T -e E2E_FIXTURE=YES backend node --input-type=module < 
-Proyecto/e2e/seed.mjs
+          docker compose -p fixhub-e2e exec -T -e E2E_FIXTURE=YES backend node --input-type=module < Proyecto/e2e/seed.mjs
       - name: E2E
         working-directory: Proyecto/e2e
         run: |
@@ -63,19 +61,19 @@ Proyecto/e2e/seed.mjs
           path: Proyecto/e2e/playwright-report
           if-no-files-found: ignore
           retention-days: 7
-- name: Stop test services
+      - name: Stop test services
         if: always()
         run: docker compose -p fixhub-e2e down -v
   deploy:
     name: Deploy
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-node-version: '24'
+          node-version: '24'
       - run: node .github/scripts/render-deploy.mjs
         env:
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
